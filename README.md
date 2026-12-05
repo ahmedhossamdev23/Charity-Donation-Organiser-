@@ -1,4 +1,4 @@
-# Kindred — Python Charity Donation Drive Organiser
+# Donnors — Python Charity Donation Drive Organiser
 
 A complete Flask website inspired by the clean, modern Kindred-style dashboard. Built from scratch with Python, Flask, SQLite, HTML, CSS and pytest.
 
