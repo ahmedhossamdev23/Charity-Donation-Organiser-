@@ -1,38 +1,125 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>{% block title %}Donnors{% endblock %} · Donnors</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 <div class="shell">
+
   <aside class="sidebar">
-    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">D</span><span>Donnors<span class="dot">.</span></span></a>
+
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">D</span>
+      <span>Donnors<span class="dot">.</span></span>
+    </a>
+
     <div class="workspace">WORKSPACE</div>
+
     <nav>
-      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
-      <a class="nav-link {% if request.endpoint in ['drives','drive_detail','create_drive'] %}active{% endif %}" href="{{ url_for('drives') }}"><span>♡</span> Donation drives</a>
-      <a class="nav-link {% if request.endpoint == 'pledges' %}active{% endif %}" href="{{ url_for('pledges') }}"><span>↗</span> My pledges</a>
-      <a class="nav-link {% if request.endpoint in ['volunteer','confirm_pledge'] %}active{% endif %}" href="{{ url_for('volunteer') }}"><span>✓</span> Volunteer desk</a>
+      <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}"
+         href="{{ url_for('dashboard') }}">
+        <span>▦</span> Overview
+      </a>
+
+      <a class="nav-link {% if request.endpoint in ['drives','drive_detail','create_drive'] %}active{% endif %}"
+         href="{{ url_for('drives') }}">
+        <span>♡</span> Donation drives
+      </a>
+
+      <a class="nav-link {% if request.endpoint == 'pledges' %}active{% endif %}"
+         href="{{ url_for('pledges') }}">
+        <span>↗</span> My pledges
+      </a>
+
+      <a class="nav-link {% if request.endpoint in ['volunteer','confirm_pledge'] %}active{% endif %}"
+         href="{{ url_for('volunteer') }}">
+        <span>✓</span> Volunteer desk
+      </a>
     </nav>
+
     <div class="sidebar-bottom">
-      <div class="help-card"><div class="help-icon">✦</div><strong>Small acts add up.</strong><p>Every item can make a real difference in someone's day.</p></div>
-      <div class="profile"><div class="avatar">AH</div><div><b>Ahmed Hossam</b><small>Demo account</small></div></div>
+
+      <!-- Reset Demo Data -->
+      <form method="POST"
+            action="{{ url_for('reset_demo') }}"
+            onsubmit="return confirm('Are you sure you want to reset all demonstration data? This will remove all current demo changes and restore the original sample data.');">
+
+        <button type="submit"
+                class="nav-link"
+                style="width: 100%; border: none; cursor: pointer; background: transparent; text-align: left;">
+          <span>↻</span> Reset demo data
+        </button>
+
+      </form>
+
+      <div class="help-card">
+        <div class="help-icon">✦</div>
+        <strong>Small acts add up.</strong>
+        <p>Every item can make a real difference in someone's day.</p>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">AH</div>
+        <div>
+          <b>Ahmed Hossam</b>
+          <small>Demo account</small>
+        </div>
+      </div>
+
     </div>
   </aside>
+
   <main class="main">
-    <header class="topbar"><div class="crumb">Workspace <span>/</span> <b>{% block section %}Overview{% endblock %}</b></div><div class="top-right"><span class="demo"><i></i> Demo workspace</span><span class="avatar small">AH</span></div></header>
+
+    <header class="topbar">
+      <div class="crumb">
+        Workspace
+        <span>/</span>
+        <b>{% block section %}Overview{% endblock %}</b>
+      </div>
+
+      <div class="top-right">
+        <span class="demo"><i></i> Demo workspace</span>
+        <span class="avatar small">AH</span>
+      </div>
+    </header>
+
     <section class="content">
+
       {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()" aria-label="Dismiss">×</button></div>{% endfor %}{% endif %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">
+              {{ message }}
+              <button onclick="this.parentElement.remove()" aria-label="Dismiss">×</button>
+            </div>
+          {% endfor %}
+        {% endif %}
       {% endwith %}
+
       {% block content %}{% endblock %}
+
     </section>
-    <footer class="footer">Donnors is a student project using sample data only. <span>Made for communities <b>♥</b></span></footer>
+
+    <footer class="footer">
+      Donnors is a student project using sample data only.
+      <span>Made for communities <b>♥</b></span>
+    </footer>
+
   </main>
 </div>
+
 <script src="{{ url_for('static', filename='js/site.js') }}"></script>
-</body></html>
+
+</body>
+</html>
