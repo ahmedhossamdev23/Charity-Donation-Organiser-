@@ -1,17 +1,114 @@
-{% extends "base.html" %}{% block title %}{{ drive.title }}{% endblock %}{% block section %}Drive details{% endblock %}
+```html
+{% extends "base.html" %}
+
+{% block title %}{{ drive.title }}{% endblock %}
+{% block section %}Drive details{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div><div class="eyebrow">DONATION DRIVE · {{ drive.category|upper }}</div><h1>{{ drive.title }}</h1><p>{{ drive.description }}</p></div><a class="btn secondary" href="{{ url_for('drives') }}">← All drives</a></div>
-<div class="detail-layout"><div>
- <section class="detail-banner"><div class="eyebrow">COMMUNITY GOAL</div><h2>{{ drive.received_total }} of {{ drive.target_total }} items received</h2><div class="progress-meta"><span>Received progress</span><b>{{ drive.progress }}%</b></div><div class="progress"><i style="width:{{ drive.progress }}%"></i></div></section>
- <section class="panel"><div class="panel-heading"><h2>Items needed</h2><span class="muted">Choose an item to pledge</span></div>
- {% for item in drive.items %}<div class="item-row"><div class="item-emoji">{{ item.emoji }}</div><div class="item-info"><b>{{ item.name }}</b><small>{{ item.received }} received · {{ item.pledged }} pledged · {{ item.remaining }} remaining</small></div><span class="target">Target {{ item.target }}</span></div>{% endfor %}
- </section></div>
- <aside class="panel side-panel"><h2>Make a contribution</h2><form method="post" action="{{ url_for('pledge', drive_id=drive.id) }}">
- <label class="field">Your name *<input name="donor" required maxlength="60" placeholder="Enter a sample name"></label>
- <label class="field">Choose an item *<select name="item_id" required>{% for item in drive.items %}<option value="{{ item.id }}" {% if item.remaining==0 %}disabled{% endif %}>{{ item.name }} ({{ item.remaining }} left)</option>{% endfor %}</select></label>
- <label class="field">Quantity *<input name="quantity" type="number" min="1" required value="1"></label>
- <button class="btn primary full">Submit pledge →</button></form>
- <div class="side-facts"><div><span>⌖</span><p><b>Collection point</b><small>{{ drive.location }}</small></p></div><div><span>◷</span><p><b>Collection deadline</b><small>{{ drive.end_date }}</small></p></div></div>
- <div class="notice">Only items confirmed by a volunteer count toward received progress.</div>
- </aside></div>
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">DONATION DRIVE · {{ drive.category|upper }}</div>
+        <h1>{{ drive.title }}</h1>
+        <p>{{ drive.description }}</p>
+    </div>
+    <a class="btn secondary" href="{{ url_for('drives') }}">← All drives</a>
+</div>
+
+<div class="detail-layout">
+    <div>
+        <section class="detail-banner">
+            <div class="eyebrow">COMMUNITY GOAL</div>
+            <h2>{{ drive.received_total }} of {{ drive.target_total }} items received</h2>
+
+            <div class="progress-meta">
+                <span>Received progress</span>
+                <b>{{ drive.progress }}%</b>
+            </div>
+
+            <div class="progress">
+                <progress value="{{ drive.progress }}" max="100"
+                          aria-label="Received progress: {{ drive.progress }}%"></progress>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h2>Items needed</h2>
+                <span class="muted">Choose an item to pledge</span>
+            </div>
+
+            {% for item in drive["items"] %}
+            <div class="item-row">
+                <div class="item-emoji">{{ item.emoji }}</div>
+
+                <div class="item-info">
+                    <b>{{ item.name }}</b>
+                    <small>
+                        {{ item.received }} received ·
+                        {{ item.pledged }} pledged ·
+                        {{ item.remaining }} remaining
+                    </small>
+                </div>
+
+                <span class="target">Target {{ item.target }}</span>
+            </div>
+            {% endfor %}
+        </section>
+    </div>
+
+    <aside class="panel side-panel">
+        <h2>Make a contribution</h2>
+
+        <form method="post" action="{{ url_for('pledge', drive_id=drive.id) }}">
+            <label class="field">
+                Your name *
+                <input name="donor" required maxlength="60"
+                       placeholder="Enter a sample name">
+            </label>
+
+            <label class="field">
+                Choose an item *
+                <select name="item_id" required>
+                    {% for item in drive["items"] %}
+                    <option value="{{ item.id }}"
+                            {% if item.remaining == 0 %}disabled{% endif %}>
+                        {{ item.name }} ({{ item.remaining }} left)
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="field">
+                Quantity *
+                <input name="quantity" type="number" min="1"
+                       required value="1">
+            </label>
+
+            <button class="btn primary full">Submit pledge →</button>
+        </form>
+
+        <div class="side-facts">
+            <div>
+                <span>⌖</span>
+                <p>
+                    <b>Collection point</b>
+                    <small>{{ drive.location }}</small>
+                </p>
+            </div>
+
+            <div>
+                <span>◷</span>
+                <p>
+                    <b>Collection deadline</b>
+                    <small>{{ drive.end_date }}</small>
+                </p>
+            </div>
+        </div>
+
+        <div class="notice">
+            Only items confirmed by a volunteer count toward received progress.
+        </div>
+    </aside>
+</div>
 {% endblock %}
+```

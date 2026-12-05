@@ -173,7 +173,7 @@ def seed_data():
                     "Sam Taylor",
                     3,
                     location,
-                    "Pending",
+                    "Received",
                     "2026-12-02",
                 ),
             )
