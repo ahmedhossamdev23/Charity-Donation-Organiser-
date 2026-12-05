@@ -5,14 +5,14 @@ from datetime import date
 
 from flask import (
     Flask,
-    render_template,
-    request,
-    redirect,
-    url_for,
-    flash,
     abort,
     current_app,
+    flash,
     g,
+    redirect,
+    render_template,
+    request,
+    url_for,
 )
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
