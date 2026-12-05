@@ -79,3 +79,15 @@ The application seeds fictional demo drives and donor names. Use test data only.
 
 ## Reset local demo database
 Stop the app, then delete `instance/kindred.sqlite`. Start the app again and the sample data will be seeded.
+
+
+## Live Demo
+
+Donnors is deployed and publicly accessible:
+
+https://ahmedhossam23.pythonanywhere.com/
+
+**Hosting:** PythonAnywhere  
+**Framework:** Flask  
+**Database:** SQLite  
+**Purpose:** University Agile Software Engineering project. Uses demonstration data only.
