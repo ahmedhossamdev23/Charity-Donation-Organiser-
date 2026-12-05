@@ -1,0 +1,38 @@
+
+<article class="drive-card">
+
+    <div class="drive-cover cover-{{ drive.id|int % 4 }}">
+        <span>
+            {{ ['🧥', '🎒', '🥫', '🌱'][drive.id|int % 4] }}
+        </span>
+        <label>{{ drive.status }}</label>
+    </div>
+
+    <div class="drive-body">
+
+        <h3>{{ drive.title }}</h3>
+
+        <p>{{ drive.description }}</p>
+
+        <div class="progress-meta">
+            <span>Received progress</span>
+            <b>{{ drive.progress }}%</b>
+        </div>
+
+        <div class="progress">
+<i class="progress-fill" data-progress="{{ drive.progress }}"></i>        </div>
+
+        <div class="drive-foot">
+            <span>
+                {{ drive.pledged_total }} pledged ·
+                {{ drive.received_total }} received
+            </span>
+
+            <a href="{{ url_for('drive_detail', drive_id=drive.id) }}">
+                View drive →
+            </a>
+        </div>
+
+    </div>
+
+</article>

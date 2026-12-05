@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Donation drives{% endblock %}{% block section %}Donation drives{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">MAKE A DIFFERENCE</div><h1>Donation drives</h1><p>Find a cause that matters and contribute useful items.</p></div><a class="btn primary" href="{{ url_for('create_drive') }}">＋ Create a drive</a></div>
+<form class="toolbar" method="get"><input class="search" name="q" value="{{ search }}" placeholder="Search drives by name or location…"><select name="category"><option {% if category=='All' %}selected{% endif %}>All</option>{% for c in ['Clothing','Education','Food','Household','Other'] %}<option {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="btn secondary">Filter</button></form>
+<div class="drive-grid">{% for drive in drives %}{% include "_drive_card.html" %}{% else %}<div class="empty"><strong>No matching drives.</strong><p>Try another search or create a new drive.</p></div>{% endfor %}</div>
+{% endblock %}

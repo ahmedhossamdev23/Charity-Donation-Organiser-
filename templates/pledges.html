@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My pledges{% endblock %}{% block section %}My pledges{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR CONTRIBUTIONS</div><h1>My pledges</h1><p>Keep track of the items promised to community drives.</p></div></div>
+<div class="tabs">{% for s in ['All','Pending','Received','Cancelled'] %}<a class="tab {% if status==s %}active{% endif %}" href="{{ url_for('pledges',status=s) }}">{{ s }}</a>{% endfor %}</div>
+<section class="panel table-wrap"><table><thead><tr><th>DONOR</th><th>DRIVE / ITEM</th><th>QUANTITY</th><th>COLLECTION POINT</th><th>STATUS</th><th></th></tr></thead><tbody>
+{% for p in pledges %}<tr><td><b>{{ p.donor }}</b><small>{{ p.created_at }}</small></td><td>{{ p.drive_title }}<small>{{ p.item_name }}</small></td><td>{{ p.quantity }}</td><td>{{ p.collection }}</td><td><span class="tag {{ p.status|lower }}">{{ p.status }}</span></td><td>{% if p.status=='Pending' %}<form method="post" action="{{ url_for('cancel_pledge',pledge_id=p.id) }}"><button class="link-button">Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty-cell">No pledges found.</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

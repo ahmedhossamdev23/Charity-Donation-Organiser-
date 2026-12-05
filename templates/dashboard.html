@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Overview{% endblock %}{% block section %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">COMMUNITY IMPACT</div><h1>Good things happen together.</h1><p>A little progress, one meaningful contribution at a time.</p></div><a class="btn primary" href="{{ url_for('create_drive') }}">＋ Create a drive</a></div>
+<section class="hero"><div><div class="eyebrow light">YOUR COMMUNITY, IN ACTION</div><h2>Make giving simple.<br>Make impact visible.</h2><p>Bring neighbours together around the things people need most. Create a drive, collect useful items and celebrate every contribution.</p><a class="btn lime" href="{{ url_for('drives') }}">Explore donation drives →</a></div><div class="hero-art">♡</div></section>
+<div class="stats">
+  <article class="stat"><div class="stat-label">Active drives <span>♡</span></div><strong>{{ active_count }}</strong><small>Community initiatives</small></article>
+  <article class="stat"><div class="stat-label">Items pledged <span>↗</span></div><strong>{{ pledge_count }}</strong><small>Across all drives</small></article>
+  <article class="stat"><div class="stat-label">Items received <span>✓</span></div><strong>{{ received_count }}</strong><small>Confirmed by volunteers</small></article>
+  <article class="stat"><div class="stat-label">Total item targets <span>▤</span></div><strong>{{ target_count }}</strong><small>Items requested</small></article>
+</div>
+<div class="section-row"><h2>Featured donation drives</h2><a class="text-link" href="{{ url_for('drives') }}">View all drives →</a></div>
+<div class="drive-grid">{% for drive in drives %}{% include "_drive_card.html" %}{% else %}<div class="empty">No drives yet. Create your first one.</div>{% endfor %}</div>
+<div class="section-row"><h2>Recent activity</h2><span class="muted">Latest pledges</span></div>
+<div class="panel activity-list">{% for p in recent %}<div class="activity"><div class="activity-icon">♡</div><div><b>{{ p.donor }} pledged {{ p.quantity }} {{ p.item_name }}</b><small>{{ p.drive_title }} · {{ p.created_at }}</small></div><span class="activity-status">{{ p.status }}</span></div>{% else %}<p class="muted">No activity yet.</p>{% endfor %}</div>
+{% endblock %}

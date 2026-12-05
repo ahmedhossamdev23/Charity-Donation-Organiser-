@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Volunteer desk{% endblock %}{% block section %}Volunteer desk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">COLLECTION POINT</div><h1>Volunteer desk</h1><p>Confirm items when they arrive at the collection point.</p></div></div>
+<section class="panel"><div class="panel-heading"><h2>Pending confirmations</h2><span class="tag pending">{{ pledges|length }} waiting</span></div>
+{% for p in pledges %}<div class="pledge-row"><div><b>{{ p.donor }}</b><small>{{ p.quantity }} × {{ p.item_name }} · {{ p.drive_title }}<br>{{ p.collection }}</small></div><form method="post" action="{{ url_for('confirm_pledge',pledge_id=p.id) }}"><button class="btn primary small">Confirm received</button></form></div>
+{% else %}<div class="empty"><strong>You're all caught up.</strong><p>No pending pledges need confirmation.</p></div>{% endfor %}
+<div class="notice">Confirm only after physical items have been received and checked. This updates the drive's received progress.</div></section>
+{% endblock %}

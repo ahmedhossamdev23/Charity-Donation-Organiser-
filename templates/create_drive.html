@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Create a drive{% endblock %}{% block section %}Create a drive{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">GROW YOUR COMMUNITY</div><h1>Create a donation drive</h1><p>Tell people what is needed and where they can contribute.</p></div></div>
+<form class="form-card" method="post">
+ <div class="form-grid">
+  <label class="field full">Drive name *<input name="title" required maxlength="80" placeholder="e.g. Winter essentials collection"></label>
+  <label class="field">Category<select name="category">{% for c in ['Clothing','Education','Food','Household','Other'] %}<option>{{ c }}</option>{% endfor %}</select></label>
+  <label class="field">Collection end date *<input type="date" name="end_date" required></label>
+  <label class="field full">Description *<textarea name="description" required placeholder="Explain who the drive supports and what is needed…"></textarea></label>
+  <label class="field full">Collection point *<input name="location" required placeholder="Venue name and area"></label>
+  <div class="field full"><span class="field-title">Requested items *</span><div id="item-list"><div class="item-input"><input name="item_name[]" required placeholder="Item name (e.g. Blankets)"><input name="item_target[]" type="number" min="1" required placeholder="Target quantity"></div></div><button class="btn secondary small" type="button" id="add-item">＋ Add another item</button></div>
+ </div>
+ <div class="notice">This is a local classroom demo. Use fictional sample information only. No money or payments are collected.</div>
+ <div class="form-actions"><a class="btn secondary" href="{{ url_for('drives') }}">Cancel</a><button class="btn primary">Create drive →</button></div>
+</form>
+{% endblock %}
